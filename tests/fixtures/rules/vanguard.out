@@ -1,0 +1,19 @@
+# version t
+# dataform vanguard
+# redo posix_only
+# This zic input file is in the public domain.
+R u 1918 1919 - Mar lastSu 2 1 D
+R u 1918 1919 - O lastSu 2 0 S
+R u 1942 o - F 9 2 1 W
+R u 1945 o - Au 14 23u 1 P
+Z America/New_York -4:56:2 - LMT 1883 N 18 17u
+-5 u E%sT 1920
+-5 NYC E%sT 1942
+-5 u E%sT 1946
+-5 NYC E%sT 1967
+-5 u E%sT
+L Australia/Darwin Australia/North
+L Australia/Lord_Howe Australia/LHI
+L Australia/Sydney Australia/ACT
+L Australia/Sydney Australia/NSW
+L Etc/GMT GMT

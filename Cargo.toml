@@ -1,0 +1,38 @@
+[package]
+name = "zishrink-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Rust port of upstream zishrink.awk — the tzdb source compactor (emits the small tzdata.zi)"
+license = "Apache-2.0"
+repository = "https://github.com/infinityabundance/zishrink-rs"
+homepage = "https://github.com/infinityabundance/zishrink-rs"
+authors = ["infinityabundance"]
+keywords = ["tzdb", "timezone", "zishrink", "tzdata", "compress"]
+categories = ["command-line-utilities", "parser-implementations"]
+readme = "README.md"
+exclude = ["lab/", "reports/", "fuzz/", "tests/fixtures/oracle/", ".gitignore", "STATUS.md"]
+
+[[bin]]
+name = "zishrink-rs"
+path = "src/main.rs"
+
+[features]
+# Exposes the private pure helpers to the (detached) fuzz crate only.
+fuzzing = []
+
+[dependencies]
+# The single justified dependency: zishrink.awk is fundamentally an ERE stream
+# transformer (sub/gsub/match over POSIX extended regular expressions). The
+# crate's own code is `#![forbid(unsafe_code)]`.
+regex = "1"
+
+[dev-dependencies]
+# Test-only: cryptographically pin the full-oracle output hash.
+sha2 = "0.10"
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
